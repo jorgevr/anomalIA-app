@@ -27,5 +27,12 @@
     "pr": null,
     "paths": [".github/workflows/ci.yml"],
     "note": "Sub-step of R2.9: 329 -> 332, 3 new coverage tests for http_retry.py/observability.py/config.py, which bumped MIN_EXPECTED_TESTS in .github/workflows/ci.yml. Merged -- no longer conflicts with CI-4's work on .github/workflows/ci.yml."
+  },
+  "CONST-0": {
+    "repo": "root",
+    "state": "open",
+    "branch": null,
+    "pr": null,
+    "note": "Human adoption of the platform constitution (2026-12-13): service constitutions v2.0.0, platform-constitution.md vendored into both services, plan-template gate, AGENTS.md section 0. Committed by hand in both submodules and the workspace pointer. Flip to 'merged' once landed on main."
   }
 }

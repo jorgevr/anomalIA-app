@@ -1,0 +1,50 @@
+{
+  "id": "CONST-1",
+  "title": "root: add platform-constitution drift check to check-contracts.py and CI",
+  "repo": "root",
+  "base": "main",
+  "branch": "const-1-constitution-drift-check",
+  "needs": [
+    {
+      "task": "CONST-0",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "scripts/check-contracts.py",
+    "scripts/tests/**",
+    ".github/workflows/contracts.yml"
+  ],
+  "acceptance": [
+    {
+      "name": "contracts-check",
+      "cwd": ".",
+      "command": "python scripts/check-contracts.py",
+      "expect_exit": 0
+    },
+    {
+      "name": "drift-tests",
+      "cwd": ".",
+      "command": "python -m pytest scripts/tests -q",
+      "expect_exit": 0
+    },
+    {
+      "name": "fleet-validate",
+      "cwd": ".",
+      "command": "python tools/fleet/fleet.py validate",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/CONST-1.md",
+  "model": "A",
+  "max_turns": 20,
+  "risk": "ci",
+  "notes": [
+    "Contract Owner task. Do not edit docs/platform-constitution.md or the vendored copies; only detect drift.",
+    "Must not run concurrently with any other task touching scripts/check-contracts.py."
+  ],
+  "agent": {
+    "pane": "Contract Owner",
+    "cli": "claude"
+  }
+}

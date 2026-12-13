@@ -3,6 +3,20 @@
 Fleet design/rationale: see [docs/agent-fleet.md](docs/agent-fleet.md). This file is
 the operational summary agents actually load.
 
+## 0. Binding documents (read before any spec, plan or task)
+
+- **Platform constitution:** `docs/platform-constitution.md`. Each service carries a byte-identical
+  copy at `.specify/memory/platform-constitution.md`; never edit the copies by hand. Precedence:
+  ADRs → platform constitution → service constitution → specs/plans → tasks. A lower-level rule that
+  contradicts a higher one is a defect: stop and report it, do not follow it.
+- **Current milestone brief:** `docs/layer2-processing-spec.md` (input to `/speckit.specify` inside
+  `services/processing-func`, not a spec itself).
+- **Contracts:** `contracts/`, `docs/contracts.md`, `docs/adr/`.
+- **PARKED, out of scope unless a task explicitly says otherwise:**
+  `docs/backlog-ai-reasoning-and-documents.md`.
+- Changing `docs/platform-constitution.md` is a governance change: owner approval, version bump,
+  re-copy into both services in the same change set (submodules first, then the workspace pointer).
+
 ## 1. Repo map
 
 - `services/ingestion-func/` (submodule) — Python 3.11, Azure Functions v4. Pulls PVDAQ
@@ -33,7 +47,8 @@ Bus trigger) consumes it and runs the processing pipeline. Diagram:
 - An agent edits only the repo (submodule) it was assigned.
 - Shared contracts — root `contracts/` (authoritative), each service's vendored
   `schemas/contracts/`, `services/*/schemas/`, message/CloudEvents envelope shapes,
-  `.env.example`, root `docker-compose.yml` — change only via the Contract Owner role.
+  `.env.example`, root `docker-compose.yml`, `docs/platform-constitution.md` and its vendored
+  copies — change only via the Contract Owner role.
 - A service agent never edits `contracts/` and never hand-edits its vendored copy: it
   re-copies from the root and runs `python scripts/check-contracts.py`. The copies must be
   byte-identical, and only the workspace repo's CI can prove it (ADR 0004 rule 4).
