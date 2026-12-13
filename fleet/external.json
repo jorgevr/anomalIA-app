@@ -26,6 +26,16 @@
     "branch": null,
     "pr": null,
     "paths": [".github/workflows/ci.yml"],
+<<<<<<< HEAD
+    "note": "Sub-step of R2.9: 329 -> 332, 3 new coverage tests for http_retry.py/observability.py/config.py, which bumped MIN_EXPECTED_TESTS in .github/workflows/ci.yml. Merged -- no longer conflicts with CI-4's work on .github/workflows/ci.yml."
+  },
+  "CONST-0": {
+    "repo": "root",
+    "state": "open",
+    "branch": null,
+    "pr": null,
+    "note": "Human adoption of the platform constitution (2026-12-13): service constitutions v2.0.0, platform-constitution.md vendored into both services, plan-template gate, AGENTS.md section 0. Committed by hand in both submodules and the workspace pointer. Flip to 'merged' once landed on main."
+=======
     "note": "Sub-step of R2.9: 329 -> 332, 3 new coverage tests for http_retry.py/observability.py/config.py, which bumped MIN_EXPECTED_TESTS in .github/workflows/ci.yml. Merged in ingestion PR #9 -- no longer conflicts with CI-4's work on .github/workflows/ci.yml."
   },
   "R2.11": {
@@ -48,5 +58,6 @@
     "branch": null,
     "pr": null,
     "note": "Reformatted test_adls_store.py and gated CI on ruff format --check. Merged in ingestion PR #11."
+>>>>>>> 6d2eed6d1e7f65be9c086d5432b8c622a66c21fe
   }
 }
