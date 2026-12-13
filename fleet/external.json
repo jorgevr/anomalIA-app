@@ -55,5 +55,26 @@
     "branch": null,
     "pr": null,
     "note": "Human adoption of the platform constitution (2026-12-13): service constitutions v2.0.0, platform-constitution.md vendored into both services, plan-template gate, AGENTS.md section 0. Merged in root PRs #8/#9."
+  },
+  "R3.6": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Blob API collapse (ADR 0005). Merged in processing PR #33 (+ R3.6c config/tests PR #34). Status recorded by the 2026-12-13 R3 audit (docs/contract-migration.md)."
+  },
+  "R3.1": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Validated layer renamed to silver (ADR 0001). Merged in processing PR #38. Status recorded by the 2026-12-13 R3 audit."
+  },
+  "R3.7": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Inbound envelope validation and type assertion against the vendored contract. Merged in processing PR #36 (+ build fix PR #37). Status recorded by the 2026-12-13 R3 audit."
   }
 }

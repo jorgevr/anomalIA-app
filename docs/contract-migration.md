@@ -322,6 +322,38 @@ Owning repo: **services/ingestion-func**. Gates: `ruff check .` and `pytest` (`d
 Owning repo: **services/processing-func**. Gates: `dotnet format --verify-no-changes`, `dotnet build`,
 `dotnet test` (`docs/agent-fleet.md` §4).
 
+### R3 status (audited 2026-12-13, read-only against `processing-func` main)
+
+Audited by reading code and tests only; nothing was run. References are to `processing-func`
+paths at the commit the workspace pointer names on 2026-12-13. **Spec 003 covers only the rows that
+are not Done**; it must reuse these R-numbers rather than mint new task IDs.
+
+| Task | Status | Evidence | Remaining |
+| :--- | :--- | :--- | :--- |
+| R3.6 Blob API | **Done** (PR #33, #34) | `AdlsDatasetReader.cs:13,54-57` uses `BlobServiceClient` + `BlobUriBuilder`; no `Azure.Storage.Files.DataLake` in any `.csproj`; `%20` hack removed (`ProcessDatasetFunction.cs:106-108`) | Naming residue only: class `AdlsDatasetReader`, and `IDatasetReader.cs:3,10` still mention ADLS/OneLake/`abfss://` |
+| R3.1 Rename to `silver` | **Done** (PR #38) | `Storage/SilverWriter.cs`; `SILVER_CONTAINER` (`DataStorageSettings.cs:22,39,45`); seed creates `silver` (`scripts/seed-azurite.js:14,28`); span `dataset.silver.write` (`ProcessDatasetCommandHandler.cs:117`) | Outbound names still say bronze (`BronzePath`, `dataset.bronze.available`) — belongs to R3.9. Run-level acceptance (bronze holds only CSV) not proven by a test |
+| R3.2 Quarantine layer | **Partly** — config only | `QuarantineContainer` setting (`DataStorageSettings.cs:23,40,46`); `quarantine-record.v1.json` vendored (`schemas/contracts/`) | No writer, no `reason.json`, no validation against the vendored schema; seed does not create the `quarantine` container (`seed-azurite.js:28`). Behaviourally not started |
+| R3.3 DLQ vs quarantine | **Not started** | `ValidationFailed`, `EmptyDataset`, `UnsupportedEncoding` still dead-letter (`ProcessDatasetFunction.cs:145-188`) | All. The message-level reasons added by R3.7 (`UnrecognizedEventType`, `EnvelopeValidationFailed`) are already correctly DLQ |
+| R3.4 Row-level quarantine | **Not started** | Whole file fails on any invalid row (`ProcessDatasetCommandHandler.cs:99-100`) | All |
+| R3.5 Silver by data date | **Not started** | Partition date is processing time (`ProcessDatasetCommandHandler.cs:120`); path `{dataset_id}/{date}/data.parquet` with delete-then-overwrite (`SilverWriter.cs:39,45-54`) | All, **plus the gap below** |
+| R3.7 Inbound validation | **Done** (PR #36, #37; R3.7b PR #45, #46) | `Contracts/DatasetAvailableEventValidator.cs`; type check → `UnrecognizedEventType` (`ProcessDatasetFunction.cs:47-62`); envelope → `EnvelopeValidationFailed` (`:64-77`); `DatasetAvailableEventValidatorTests.cs`, `…EagerLoadingTests.cs`; vendoring entry in `contracts/vendoring.json` | Cleanup: the `Guid.NewGuid()` correlation fallback (`ProcessDatasetFunction.cs:95-102`) is now unreachable and should go |
+| R3.8 Link incoming trace | **Not started** | No `traceparent`/`ActivityContext`/`ApplicationProperties` read anywhere in `src/`; `dataset.process` starts unparented (`ProcessDatasetCommandHandler.cs:60`); correlation scope exists only inside the handler (`:57-58`), so the function's own log lines lack it | All |
+| R3.9 Outbound CloudEvent | **Not started** | Flat payload, type `dataset.bronze.available`, `bronze_path`, `published_at` (`DatasetBronzeAvailablePublisher.cs:22-37`); `application/json` (`ServiceBusEventPublisher.cs:33-39`); queue setting `SERVICEBUS_BRONZE_QUEUE_NAME` (`Program.cs:78-79`) | All; also blocked on R3.8 (`traceparent` required) and on the D3 contract change (`data.quality_ref`) |
+| R3.10 Idempotent consume | **Not started** | No idempotency store or check; outbound `MessageId` is a fresh `Guid` per publish (`ServiceBusEventPublisher.cs:38`), so even broker duplicate detection could not help | All |
+
+**Gap found during the audit (must be fixed with R3.5, not after it).** Silver holds one blob per
+`{dataset_id}/{date}` and each write deletes and replaces it (`SilverWriter.cs:39,45-54`).
+`dataset_id` is `{site_id}_{category}` (`ProcessDatasetFunction.cs:104`), so **any two source files
+with the same category processed on the same day overwrite each other** — the second file's rows
+silently replace the first's. Switching the date to data date (R3.5 as written) does not remove
+this: two files covering the same data date still collide. The full ingest proves the case exists:
+9068 has `_v1`/`_v2` copies of the same source files, and date-range chunks of one category share a
+`dataset_id` by design (ADR 0001 amendment). R3.5's acceptance must add: *two different source
+files for the same `dataset_id` and data date both survive in silver* — e.g. by keying the silver
+object on source identity (`{dataset_id}/{data_date}/{source_object_id}.parquet`) — and *a
+re-run of the same source file replaces only its own output*. Until then, do not run processing over
+more than one file per category.
+
 **Execution order:** R3.6 first (the local stack cannot get past the storage client until it is done), then R3.1 → R3.5, R3.7 → R3.9. Task IDs are kept stable so ADR references stay valid.
 
 ### R3.6 Collapse to the Blob API *(ADR 0005)*
