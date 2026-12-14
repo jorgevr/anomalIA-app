@@ -1,0 +1,51 @@
+{
+  "id": "ING-2",
+  "title": "ingestion-func: replay dataset-available events from bronze, skipping duplicate versions",
+  "repo": "ingestion-func",
+  "base": "main",
+  "branch": "ing-2-replay-from-bronze",
+  "needs": [
+    {
+      "task": "INGEST-RUN-1",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "src/replay.py",
+    "scripts/replay_from_bronze.py",
+    "tests/unit/test_replay.py",
+    "tests/integration/test_replay.py"
+  ],
+  "acceptance": [
+    {
+      "name": "ruff",
+      "cwd": ".",
+      "command": "ruff check .",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "ruff format --check .",
+      "expect_exit": 0
+    },
+    {
+      "name": "unit-tests",
+      "cwd": ".",
+      "command": "pytest tests/unit",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/ING-2.md",
+  "model": "B",
+  "max_turns": 40,
+  "risk": "code",
+  "notes": [
+    "Never writes to bronze. Emits only.",
+    "Runs in parallel with ING-1 and ING-3: disjoint paths."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}

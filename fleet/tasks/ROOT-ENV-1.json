@@ -1,0 +1,41 @@
+{
+  "id": "ROOT-ENV-1",
+  "title": "root: update .env.example to the five PVDAQ sites and new historical settings",
+  "repo": "root",
+  "base": "main",
+  "branch": "root-env-1-five-sites",
+  "needs": [
+    {
+      "task": "INGEST-RUN-1",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    ".env.example"
+  ],
+  "acceptance": [
+    {
+      "name": "contracts-check",
+      "cwd": ".",
+      "command": "python scripts/check-contracts.py",
+      "expect_exit": 0
+    },
+    {
+      "name": "queue-topology",
+      "cwd": ".",
+      "command": "python scripts/verify-queue-topology.py",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/ROOT-ENV-1.md",
+  "model": "A",
+  "max_turns": 10,
+  "risk": "docs",
+  "notes": [
+    "Contract Owner task (root .env.example is a shared contract, AGENTS.md section 3)."
+  ],
+  "agent": {
+    "pane": "Contract Owner",
+    "cli": "claude"
+  }
+}

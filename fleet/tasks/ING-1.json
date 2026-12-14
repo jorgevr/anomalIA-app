@@ -1,0 +1,57 @@
+{
+  "id": "ING-1",
+  "title": "ingestion-func: duplicate guard (worker size/ETag check, dispatcher in-flight state)",
+  "repo": "ingestion-func",
+  "base": "main",
+  "branch": "ing-1-duplicate-guard",
+  "needs": [
+    {
+      "task": "INGEST-RUN-1",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "function_app.py",
+    "src/file_tracking_store.py",
+    "src/adls_store.py",
+    "src/config.py",
+    "local.settings.json.template",
+    "tests/unit/test_file_tracking_store.py",
+    "tests/unit/test_config.py",
+    "tests/unit/test_adls_store.py",
+    "tests/unit/test_duplicate_guard.py",
+    "tests/integration/test_duplicate_guard.py"
+  ],
+  "acceptance": [
+    {
+      "name": "ruff",
+      "cwd": ".",
+      "command": "ruff check .",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "ruff format --check .",
+      "expect_exit": 0
+    },
+    {
+      "name": "unit-tests",
+      "cwd": ".",
+      "command": "pytest tests/unit",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/ING-1.md",
+  "model": "B",
+  "max_turns": 40,
+  "risk": "code",
+  "notes": [
+    "Do not touch extract_category or bronze path construction (frozen, R2.7).",
+    "Runs in parallel with ING-2 and ING-3: disjoint paths."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}
