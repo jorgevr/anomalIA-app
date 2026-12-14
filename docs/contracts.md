@@ -87,6 +87,13 @@ The consumer models **6 of 22 fields** (`ProcessDatasetFunction.cs:190-203`) and
   `source_vendor` become envelope attributes; `published_at` is dropped in favour of the CloudEvents
   `time`; `traceparent` becomes required; and `record_count` may be 0, because row-level quarantine
   admits a file whose every row is rejected. Differences itemised under task R3.9.
+- **`data.quality_ref` (optional, added to `dataset-validated.v1`):** string, absolute blob-endpoint URI
+  (same pattern as `silver_path`) of the quality record processing writes for this dataset version. It
+  is **not** in `required` and the type string is unchanged: under ADR 0002 rule 2 an additive `data`
+  field is a minor, backward-compatible change, not a new event type, and existing producers that do not
+  send it stay valid. Reason: decision D3 of the Layer 2 brief (`docs/layer2-processing-spec.md`,
+  FR-11/FR-13) — the validated event carries a reference to the quality record now. Examples:
+  `valid-with-quality-ref.json`, `invalid-quality-ref-not-uri.json`.
 
 ### 2.3 Retired types
 
