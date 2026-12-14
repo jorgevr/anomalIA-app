@@ -76,5 +76,12 @@
     "branch": null,
     "pr": null,
     "note": "Inbound envelope validation and type assertion against the vendored contract. Merged in processing PR #36 (+ build fix PR #37). Status recorded by the 2026-12-13 R3 audit."
+  },
+  "INGEST-RUN-1": {
+    "repo": "ingestion-func",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Per-site OEDI folder variants, discovery exclusions, metadata endpoint from s3_key, and the full 5-site ingest report (docs/runs/2026-12-pvdaq-full-ingest.md). Merged in ingestion PRs #13 and #14; root pointer bumped to 74e04d2."
   }
 }

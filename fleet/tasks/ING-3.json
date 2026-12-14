@@ -1,0 +1,57 @@
+{
+  "id": "ING-3",
+  "title": "ingestion-func: fix Dockerfile build and update .env.example to the five sites",
+  "repo": "ingestion-func",
+  "base": "main",
+  "branch": "ing-3-docker-env",
+  "needs": [
+    {
+      "task": "INGEST-RUN-1",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "Dockerfile",
+    ".dockerignore",
+    ".env.example",
+    "docker-compose.yml",
+    "README.md"
+  ],
+  "acceptance": [
+    {
+      "name": "ruff",
+      "cwd": ".",
+      "command": "ruff check .",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "ruff format --check .",
+      "expect_exit": 0
+    },
+    {
+      "name": "unit-tests",
+      "cwd": ".",
+      "command": "pytest tests/unit",
+      "expect_exit": 0
+    },
+    {
+      "name": "docker-build",
+      "cwd": ".",
+      "command": "docker build -t ingestion-func:ing-3 .",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/ING-3.md",
+  "model": "B",
+  "max_turns": 25,
+  "risk": "ci",
+  "notes": [
+    "Only one compose stack may run on this machine (AGENTS.md section 6). docker build is fine; do not start a second stack."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}

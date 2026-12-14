@@ -1,0 +1,47 @@
+{
+  "id": "VENDOR-DV-1",
+  "title": "processing-func: re-vendor dataset-validated.v1.json after CONTRACT-DV-1",
+  "repo": "processing-func",
+  "base": "main",
+  "branch": "vendor-dv-1-quality-ref",
+  "needs": [
+    {
+      "task": "CONTRACT-DV-1",
+      "state": "pushed"
+    }
+  ],
+  "allowed_paths": [
+    "schemas/contracts/dataset-validated.v1.json"
+  ],
+  "acceptance": [
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "dotnet format --verify-no-changes",
+      "expect_exit": 0
+    },
+    {
+      "name": "build",
+      "cwd": ".",
+      "command": "dotnet build",
+      "expect_exit": 0
+    },
+    {
+      "name": "test",
+      "cwd": ".",
+      "command": "dotnet test",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/VENDOR-DV-1.md",
+  "model": "B",
+  "max_turns": 10,
+  "risk": "docs",
+  "notes": [
+    "Byte-for-byte copy from the CONTRACT-DV-1 branch of the workspace repo. No code changes."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}
