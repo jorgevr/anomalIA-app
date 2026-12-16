@@ -1,0 +1,54 @@
+{
+  "id": "P003-US3",
+  "title": "processing-func: spec 003 US3 routing: messages dead-letter, data quarantines (R3.3)",
+  "repo": "processing-func",
+  "base": "main",
+  "branch": "p003-us3-routing-messages-dead-letter-data-qu",
+  "needs": [
+    {
+      "task": "P003-US2",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "specs/003-silver-quarantine-quality/tasks.md",
+    "src/DatasetProcessingFunction.Application/Commands/ProcessDatasetCommandHandler.cs",
+    "src/DatasetProcessingFunction.Domain/Exceptions/UnparseableCsvException.cs",
+    "src/DatasetProcessingFunction.Domain/Services/CsvParserService.cs",
+    "src/DatasetProcessingFunction/Functions/ProcessDatasetFunction.cs",
+    "tests/**"
+  ],
+  "acceptance": [
+    {
+      "name": "build",
+      "cwd": ".",
+      "command": "dotnet build DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "dotnet format DatasetProcessingFunction.slnx --verify-no-changes",
+      "expect_exit": 0
+    },
+    {
+      "name": "test",
+      "cwd": ".",
+      "command": "dotnet test DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/P003-US3.md",
+  "model": "B",
+  "max_turns": 60,
+  "risk": "code",
+  "notes": [
+    "Implements T026, T027, T028, T029, T030, T031, T032 of specs/003-silver-quarantine-quality/tasks.md.",
+    "Interim state (no quality record for file-level quarantines) is expected until P003-US8. Do not run on real data.",
+    "Run on real data only after P003-US8 is merged; never before P003-US1 with more than one file per category."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "P003-US7B",
+  "title": "processing-func: spec 003 US7 SourceBusy rescheduling and exhaustion (R3.10)",
+  "repo": "processing-func",
+  "base": "main",
+  "branch": "p003-us7b-sourcebusy-rescheduling-and-exhausti",
+  "needs": [
+    {
+      "task": "P003-US7A",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "specs/003-silver-quarantine-quality/tasks.md",
+    "src/DatasetProcessingFunction.Application/Interfaces/ISourceBusyRescheduler.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Messaging/ServiceBusSourceBusyRescheduler.cs",
+    "src/DatasetProcessingFunction/Functions/ProcessDatasetFunction.cs",
+    "tests/**"
+  ],
+  "acceptance": [
+    {
+      "name": "build",
+      "cwd": ".",
+      "command": "dotnet build DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "dotnet format DatasetProcessingFunction.slnx --verify-no-changes",
+      "expect_exit": 0
+    },
+    {
+      "name": "test",
+      "cwd": ".",
+      "command": "dotnet test DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/P003-US7B.md",
+  "model": "B",
+  "max_turns": 50,
+  "risk": "code",
+  "notes": [
+    "Implements T099, T100, T101, T104 of specs/003-silver-quarantine-quality/tasks.md.",
+    "Schedule a copy before completing the original; a scheduling failure leaves the original uncompleted.",
+    "Run on real data only after P003-US8 is merged; never before P003-US1 with more than one file per category."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}

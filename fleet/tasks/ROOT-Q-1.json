@@ -1,0 +1,42 @@
+{
+  "id": "ROOT-Q-1",
+  "title": "root: SERVICEBUS_VALIDATED_QUEUE_NAME and spec 003 settings in .env.example and docker-compose.yml",
+  "repo": "root",
+  "base": "main",
+  "branch": "root-q-1-validated-queue-settings",
+  "needs": [
+    {
+      "task": "P003-US6",
+      "state": "pushed"
+    }
+  ],
+  "allowed_paths": [
+    ".env.example",
+    "docker-compose.yml"
+  ],
+  "acceptance": [
+    {
+      "name": "contracts-check",
+      "cwd": ".",
+      "command": "python scripts/check-contracts.py",
+      "expect_exit": 0
+    },
+    {
+      "name": "queue-topology",
+      "cwd": ".",
+      "command": "python scripts/verify-queue-topology.py",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/ROOT-Q-1.md",
+  "model": "A",
+  "max_turns": 15,
+  "risk": "ci",
+  "notes": [
+    "Contract Owner task. Merge only after P003-US6 is merged, in the same root PR as the processing-func pointer bump."
+  ],
+  "agent": {
+    "pane": "Contract Owner",
+    "cli": "claude"
+  }
+}
