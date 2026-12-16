@@ -97,5 +97,12 @@
     "branch": null,
     "pr": null,
     "note": "Re-vendored dataset-validated.v1.json byte for byte after CONTRACT-DV-1. Merged in processing-func (squash)."
+  },
+  "ROOT-ENV-1": {
+    "repo": "root",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Root .env.example lists the five PVDAQ historical sites and the exclude-files setting. Merged in root PR #16."
   }
 }
