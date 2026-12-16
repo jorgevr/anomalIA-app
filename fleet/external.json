@@ -83,5 +83,19 @@
     "branch": null,
     "pr": null,
     "note": "Per-site OEDI folder variants, discovery exclusions, metadata endpoint from s3_key, and the full 5-site ingest report (docs/runs/2026-12-pvdaq-full-ingest.md). Merged in ingestion PRs #13 and #14; root pointer bumped to 74e04d2."
+  },
+  "CONTRACT-DV-1": {
+    "repo": "root",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Optional data.quality_ref added to dataset-validated.v1 (Layer 2 decision D3), with examples and docs/contracts.md section 2.2. Merged in root PR #37 together with the processing-func pointer bump."
+  },
+  "VENDOR-DV-1": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Re-vendored dataset-validated.v1.json byte for byte after CONTRACT-DV-1. Merged in processing-func (squash)."
   }
 }
