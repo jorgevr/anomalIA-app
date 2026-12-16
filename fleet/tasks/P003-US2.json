@@ -1,0 +1,58 @@
+{
+  "id": "P003-US2",
+  "title": "processing-func: spec 003 US2 quarantine writer with validated reason.json (R3.2)",
+  "repo": "processing-func",
+  "base": "main",
+  "branch": "p003-us2-quarantine-writer-with-validated-rea",
+  "needs": [
+    {
+      "task": "P003-US1",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "scripts/seed-azurite.js",
+    "specs/003-silver-quarantine-quality/tasks.md",
+    "src/DatasetProcessingFunction.Application/Interfaces/IQuarantineWriter.cs",
+    "src/DatasetProcessingFunction.Domain/Exceptions/DeterministicDefectException.cs",
+    "src/DatasetProcessingFunction.Domain/Exceptions/QuarantineRecordInvalidException.cs",
+    "src/DatasetProcessingFunction.Domain/ValueObjects/ReasonCodes.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Configuration/ServiceCollectionExtensions.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Storage/QuarantineWriter.cs",
+    "src/DatasetProcessingFunction/local.settings.json.template",
+    "tests/**"
+  ],
+  "acceptance": [
+    {
+      "name": "build",
+      "cwd": ".",
+      "command": "dotnet build DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "dotnet format DatasetProcessingFunction.slnx --verify-no-changes",
+      "expect_exit": 0
+    },
+    {
+      "name": "test",
+      "cwd": ".",
+      "command": "dotnet test DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/P003-US2.md",
+  "model": "B",
+  "max_turns": 50,
+  "risk": "code",
+  "notes": [
+    "Implements T020, T021, T022, T023, T024, T025, T090 of specs/003-silver-quarantine-quality/tasks.md.",
+    "Prepare/WriteAsync split is mandatory: Prepare validates against the vendored quarantine-record.v1 contract and throws QuarantineRecordInvalidException before any blob is touched. Nothing calls the writer yet.",
+    "Run on real data only after P003-US8 is merged; never before P003-US1 with more than one file per category."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}

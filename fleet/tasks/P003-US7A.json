@@ -1,0 +1,58 @@
+{
+  "id": "P003-US7A",
+  "title": "processing-func: spec 003 US7 idempotent consume, hash no-op, claim before first write (R3.10)",
+  "repo": "processing-func",
+  "base": "main",
+  "branch": "p003-us7a-idempotent-consume-hash-no-op-claim",
+  "needs": [
+    {
+      "task": "P003-US6",
+      "state": "merged"
+    }
+  ],
+  "allowed_paths": [
+    "specs/003-silver-quarantine-quality/tasks.md",
+    "src/DatasetProcessingFunction.Application/Interfaces/IProcessingStateStore.cs",
+    "src/DatasetProcessingFunction.Domain/Exceptions/SourceBusyException.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Configuration/ProcessingStateSettings.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Configuration/ServiceCollectionExtensions.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Storage/BlobProcessingStateStore.cs",
+    "src/DatasetProcessingFunction/Functions/ProcessDatasetFunction.cs",
+    "src/DatasetProcessingFunction/host.json",
+    "src/DatasetProcessingFunction/local.settings.json.template",
+    "tests/**"
+  ],
+  "acceptance": [
+    {
+      "name": "build",
+      "cwd": ".",
+      "command": "dotnet build DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "dotnet format DatasetProcessingFunction.slnx --verify-no-changes",
+      "expect_exit": 0
+    },
+    {
+      "name": "test",
+      "cwd": ".",
+      "command": "dotnet test DatasetProcessingFunction.slnx",
+      "expect_exit": 0
+    }
+  ],
+  "prompt_file": "fleet/prompts/P003-US7A.md",
+  "model": "B",
+  "max_turns": 100,
+  "risk": "code",
+  "notes": [
+    "Implements T070, T071, T072, T073, T074, T075, T076, T077, T096, T102, T103 of specs/003-silver-quarantine-quality/tasks.md.",
+    "Conditional writes (ETag / If-Match) for the claim and the pointer are the core of this task. T096 must pass in both interleavings. SourceBusyException is introduced here (T075) but rescheduling lands in P003-US7B; until then let it propagate (transient retry).",
+    "Run on real data only after P003-US8 is merged; never before P003-US1 with more than one file per category."
+  ],
+  "agent": {
+    "pane": "Developer",
+    "cli": "claude"
+  }
+}
