@@ -227,3 +227,84 @@ date-range chunk), first ingested on the same day:
 
 Tracked as **R2.7** in `docs/contract-migration.md` (ingestion-func), gated on this amendment
 being accepted — not yet actionable.
+
+---
+
+## Amendment (accepted) — Silver object naming per source, and reserved `_quality/` / `_state/` prefixes
+
+- **Status:** Accepted
+- **Date:** 2026-12-16
+- **Owner:** Contract Owner (`docs/agent-fleet.md` §3.4)
+- **Affects:** `processing-func` (spec 003, R3.5, R3.9, R3.10); readers of `silver`. No change to
+  `contracts/` — see "Contract impact" below.
+
+### Problem (evidence)
+
+The Decision above partitions `silver` by data date but leaves the *object name* implicit. The current
+writer uses one fixed name per partition: `{dataset_id}/{date}/data.parquet`, and each write **deletes
+and replaces** that blob (`SilverWriter.cs:39,45-54`). The R3 audit (`docs/contract-migration.md`, "R3
+status") found that this loses data:
+
+- **Overwrite across sources.** `dataset_id` is `{site_id}_{category}` (`ProcessDatasetFunction.cs:104`),
+  so any two source files of the same category processed for the same date replace each other; the
+  second file's rows silently overwrite the first's. Moving the partition key to data date does not fix
+  this, because two files can cover the same data date.
+- **Site 9068 has `_v1` and `_v2` copies** of the same source files in the full ingest: the same logical
+  source is delivered more than once and must replace itself, not its neighbours.
+- **Date-range chunks of one category share a `dataset_id` by design** (see the bronze amendment above),
+  so several distinct source files per `dataset_id` are the normal case, not an edge case.
+
+### Decision
+
+1. **Silver objects are named `{dataset_id}/{data_date}/{source_object_id}.parquet`.**
+   - `data_date` is the **UTC date of the records** (ADR 0001 Decision above), `yyyy-MM-dd`: each
+     record's own timestamp normalised to UTC (an explicit offset is converted; a timestamp without one is
+     assumed UTC), never processing time.
+   - `source_object_id` is the **first 16 lowercase hex characters of SHA-256 over the UTF-8 bytes of
+     `data.source_url`**, exactly as received in the `dataset-available` event. The version is not part
+     of the hash, so `_v1`/`_v2` of one file share a `source_object_id` and replace each other, while
+     distinct files and date-range chunks differ.
+   - There is **one object per source file per data date**. A source file spanning two dates writes two
+     objects. A re-run replaces **only its own objects** (same `source_object_id`); objects written by
+     other source files for the same `dataset_id` and date are never touched.
+   - **Stale partitions are removed.** When a newer version of a source no longer produces a date that an
+     earlier version wrote, the objects the earlier version left in those partitions are deleted (using
+     the `partitions` list in that source's state record). Only the same `source_object_id` is ever deleted.
+2. **`silver_path` in `dataset-validated.v1` names the `{dataset_id}/` prefix, not a single file.** It is
+   the blob-endpoint URI of `silver/{dataset_id}/`, and `data.quality_ref` is the blob URI of the quality
+   record. This is a partition root and a prefix may hold many objects. **No contract change:** the schema already
+   describes `silver_path` as the partition root.
+3. **`_quality/` and `_state/` are reserved top-level prefixes inside `silver`.** They are not
+   telemetry. A dataset id must never begin with `_`, and readers of `{dataset_id}/*/*.parquet` never see
+   them. Layout, as produced by `processing-func` (`specs/003-silver-quarantine-quality/contracts/storage-layout.md`):
+
+   | Path (in `silver`) | Content | Written |
+   | :--- | :--- | :--- |
+   | `_quality/{dataset_id}/{source_object_id}/v{version}.json` | quality record | overwrite |
+   | `_state/events/{event_id}.json` | event-processed marker | create, after success |
+   | `_state/sources/{dataset_id}/{source_object_id}.json` | latest successful version per source key and its `partitions` list, plus an optional `claim` `{event_id, version, expires_at}` taken before the first write and cleared by the success write | replace with ETag condition (claim and success are both conditional) |
+
+   State markers are written after the outbound event and never before; a failed run leaves none. Nothing
+   uses rename or directory operations (ADR 0005); publication is still signalled by the event only.
+   This amendment only registers the prefixes and layouts; the decision to keep processing state as blobs
+   under `silver/_state/` is the separate, still proposed ADR 0007 draft (spec 003 `research.md`, D3 and
+   Appendix A), and is not adopted here.
+4. **One-time reset.** `silver` is **emptied once, before the first run with the new layout**. Silver is
+   derived data and is rebuilt from `bronze`, so no migration of `{dataset_id}/{date}/data.parquet` objects
+   is attempted. After the reset the old and new layouts never coexist.
+
+### Consequences
+
+- Concurrent or repeated processing of different source files of one category no longer overwrite each
+  other; idempotent re-runs of one file stay confined to that file's objects.
+- Readers must list `{dataset_id}/` recursively and must not assume one file per date.
+- Operators must run the one-time `silver` reset before deploying the new layout. This is operational
+  and is not automated by this amendment.
+- Spec 003 owns the implementation (R3.5 naming, R3.9 quality record, R3.10 state markers). The layout
+  table above is the registered contract; the spec's `storage-layout.md` must not diverge from it.
+
+### Contract impact
+
+None. `contracts/dataset-validated.v1.json` is unchanged: `silver_path` was already a partition root and
+`data.quality_ref` already points at the quality record. `source_object_id` is internal to the at-rest
+layout and is not carried in any message.

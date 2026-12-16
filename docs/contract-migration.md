@@ -450,6 +450,10 @@ more than one file per category.
 - **Accept:** processing a fixture whose rows span two data dates produces exactly two date partitions
   matching those dates, and re-running it changes neither the partition set nor the row counts —
   which fails today, because a re-run would write a new processing-date partition.
+- **Amendment:** silver object naming (`{dataset_id}/{data_date}/{source_object_id}.parquet`), the reserved
+  `_quality/`/`_state/` prefixes and the one-time `silver` reset are accepted in ADR 0001, section "Amendment
+  (accepted) — Silver object naming per source"; R3.5's acceptance includes the two-sources and re-run cases in
+  "R3 status" above.
 
 ### R3.7 Assert the event type and validate inbound *(ADR 0002, 0004)*
 - **Input:** `ProcessDatasetFunction.cs:36-38,190-203`, `contracts/dataset-available.v1.json`

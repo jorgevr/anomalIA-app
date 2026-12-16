@@ -127,9 +127,15 @@ Path layouts:
 
 - **bronze** — `source=pvdaq/dataset={site_id}_{category}/ingestion_date={YYYY-MM-DD}/{dataset}_v{n}.csv`
   (`function_app.py:94-100`), sidecar `metadata.json` (`:109-112`)
-- **silver** — `{datasetId}/{date}/data.parquet` (`OneLakeBronzeWriter.cs:42`). Currently the date is
-  **processing time** (`ProcessDatasetCommandHandler.cs:120`); the target is the **data date taken from
-  the records**, so re-runs and backfills are idempotent (ADR 0001)
+- **silver** — `{dataset_id}/{data_date}/{source_object_id}.parquet` (ADR 0001 amendment, 2026-12-16). `data_date` is the UTC
+  date of the **records**; `source_object_id` is the first 16 lowercase hex chars of SHA-256 over the UTF-8
+  `data.source_url`. One object per source file per data date; a re-run replaces only its own objects. The old
+  `{datasetId}/{date}/data.parquet` (`OneLakeBronzeWriter.cs:42`, processing-time date, delete-and-replace)
+  overwrote other sources' data; `silver` is emptied once before the first run with the new layout (rebuilt
+  from bronze). `silver_path` in `dataset-validated.v1` names the `{dataset_id}/` prefix, not one file.
+- **silver, reserved prefixes** — `_quality/{dataset_id}/{source_object_id}/v{version}.json` (quality record),
+  `_state/events/{event_id}.json` and `_state/sources/{dataset_id}/{source_object_id}.json` (idempotency state).
+  Not telemetry; no `dataset_id` may start with `_`.
 - **schema registry** — `{vendorId}-{schemaVersion}.json` (`BlobSchemaRegistry.cs:46`)
 
 > **Current collision:** source CSVs and validated Parquet share the container `bronze`, with two
