@@ -118,5 +118,15 @@
     "branch": null,
     "pr": { "number": 21, "url": "https://github.com/jorgevr/anomalIA-app/pull/21" },
     "note": "Amended ADR 0001 with per-source silver object naming and the _quality/_state layouts (docs/adr/0001-layer-naming.md, docs/contracts.md, docs/contract-migration.md). Merged in root PR #21."
+  },
+  "P003-US1": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": {
+      "number": 59,
+      "url": "https://github.com/jorgevr/processing_func/pull/59"
+    },
+    "note": "Spec 003 T011-T019: silver by data date, keyed per source (R3.5). Merged in processing-func PR #59 (squash 54e8f48)."
   }
 }
