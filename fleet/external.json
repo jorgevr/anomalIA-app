@@ -104,5 +104,12 @@
     "branch": null,
     "pr": null,
     "note": "Root .env.example lists the five PVDAQ historical sites and the exclude-files setting. Merged in root PR #16."
+  },
+  "P003-F": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": null,
+    "note": "Spec 003 T001-T010: setup and foundational pieces. Merged in processing-func PR #57."
   }
 }
