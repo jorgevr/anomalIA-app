@@ -132,5 +132,12 @@
     "branch": null,
     "pr": { "number": 60, "url": "https://github.com/jorgevr/processing_func/pull/60" },
     "note": "Spec 003 T020-T025, T090: quarantine writer with validated reason.json (R3.2). Merged in processing-func PR #60 (squash be8ecdb)."
+  },
+  "P003-US3": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 61, "url": "https://github.com/jorgevr/processing_func/pull/61" },
+    "note": "Spec 003 T026-T032: routing, messages dead-letter and data quarantines (R3.3). Merged in processing-func PR #61 (squash 44dcd32)."
   }
 }
