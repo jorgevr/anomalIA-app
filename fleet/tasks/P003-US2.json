@@ -13,11 +13,14 @@
   "allowed_paths": [
     "scripts/seed-azurite.js",
     "specs/003-silver-quarantine-quality/tasks.md",
+    "src/**/*.csproj",
     "src/DatasetProcessingFunction.Application/Interfaces/IQuarantineWriter.cs",
     "src/DatasetProcessingFunction.Domain/Exceptions/DeterministicDefectException.cs",
     "src/DatasetProcessingFunction.Domain/Exceptions/QuarantineRecordInvalidException.cs",
     "src/DatasetProcessingFunction.Domain/ValueObjects/ReasonCodes.cs",
     "src/DatasetProcessingFunction.Infrastructure/Configuration/ServiceCollectionExtensions.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Contracts/DatasetAvailableEventValidator.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Contracts/VendoredContractValidator.cs",
     "src/DatasetProcessingFunction.Infrastructure/Storage/QuarantineWriter.cs",
     "src/DatasetProcessingFunction/local.settings.json.template",
     "tests/**"
