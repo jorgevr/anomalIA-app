@@ -13,6 +13,7 @@
   "allowed_paths": [
     "specs/003-silver-quarantine-quality/tasks.md",
     "src/**/*.csproj",
+    "src/DatasetProcessingFunction.Application/Commands/ProcessDatasetCommandHandler.cs",
     "src/DatasetProcessingFunction.Application/Interfaces/IProcessingStateStore.cs",
     "src/DatasetProcessingFunction.Domain/Exceptions/SourceBusyException.cs",
     "src/DatasetProcessingFunction.Infrastructure/Configuration/ProcessingStateSettings.cs",
