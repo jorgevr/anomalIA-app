@@ -13,6 +13,7 @@
   "allowed_paths": [
     "specs/003-silver-quarantine-quality/tasks.md",
     "src/**/*.csproj",
+    "src/DatasetProcessingFunction.Application/Commands/ProcessDatasetCommandHandler.cs",
     "src/DatasetProcessingFunction.Application/Events/DatasetValidatedEvent.cs",
     "src/DatasetProcessingFunction.Application/Events/EventIdFactory.cs",
     "src/DatasetProcessingFunction.Application/Interfaces/IDatasetValidatedPublisher.cs",
