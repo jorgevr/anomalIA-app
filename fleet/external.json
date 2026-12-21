@@ -146,5 +146,12 @@
     "branch": null,
     "pr": { "number": 62, "url": "https://github.com/jorgevr/processing_func/pull/62" },
     "note": "Spec 003 T033-T046, T086-T089, T094, T095: row-level quarantine invariant in the handler (R3.4). Merged in processing-func PR #62 (squash 9a0cebc)."
+  },
+  "P003-US5": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 63, "url": "https://github.com/jorgevr/processing_func/pull/63" },
+    "note": "Spec 003 T047-T054: trace linking and correlation in every log line (R3.8). Merged in processing-func PR #63 (squash 810cc6c)."
   }
 }
