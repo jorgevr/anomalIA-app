@@ -139,5 +139,12 @@
     "branch": null,
     "pr": { "number": 61, "url": "https://github.com/jorgevr/processing_func/pull/61" },
     "note": "Spec 003 T026-T032: routing, messages dead-letter and data quarantines (R3.3). Merged in processing-func PR #61 (squash 44dcd32)."
+  },
+  "P003-US4": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 62, "url": "https://github.com/jorgevr/processing_func/pull/62" },
+    "note": "Spec 003 T033-T046, T086-T089, T094, T095: row-level quarantine invariant in the handler (R3.4). Merged in processing-func PR #62 (squash 9a0cebc)."
   }
 }
