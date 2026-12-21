@@ -153,5 +153,12 @@
     "branch": null,
     "pr": { "number": 63, "url": "https://github.com/jorgevr/processing_func/pull/63" },
     "note": "Spec 003 T047-T054: trace linking and correlation in every log line (R3.8). Merged in processing-func PR #63 (squash 810cc6c)."
+  },
+  "P003-US8": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 64, "url": "https://github.com/jorgevr/processing_func/pull/64" },
+    "note": "Spec 003 T055-T062, T091, T092: quality record (brief FR-11, FR-11a). Merged in processing-func PR #64 (squash 182bee8); includes the test-only fix for order-dependent ActivityListener lambdas."
   }
 }
