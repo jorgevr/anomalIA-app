@@ -10,7 +10,7 @@ for the settings each service's own config loader treats as a queue name:
 
   processing-func (services/processing-func/src/DatasetProcessingFunction/
   Functions/ProcessDatasetFunction.cs ServiceBusTrigger, Program.cs):
-    SERVICEBUS_QUEUE_NAME, SERVICEBUS_BRONZE_QUEUE_NAME
+    SERVICEBUS_QUEUE_NAME, SERVICEBUS_VALIDATED_QUEUE_NAME
 
 Exits non-zero if either side has a queue name the other doesn't.
 
@@ -40,7 +40,7 @@ ENV_QUEUE_VARS = [
     "DEAD_LETTER_QUEUE_NAME",
     "PVDAQ_HISTORICAL_QUEUE_NAME",
     "SERVICEBUS_QUEUE_NAME",
-    "SERVICEBUS_BRONZE_QUEUE_NAME",
+    "SERVICEBUS_VALIDATED_QUEUE_NAME",
 ]
 
 
