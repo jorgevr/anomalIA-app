@@ -160,5 +160,12 @@
     "branch": null,
     "pr": { "number": 64, "url": "https://github.com/jorgevr/processing_func/pull/64" },
     "note": "Spec 003 T055-T062, T091, T092: quality record (brief FR-11, FR-11a). Merged in processing-func PR #64 (squash 182bee8); includes the test-only fix for order-dependent ActivityListener lambdas."
+  },
+  "P003-US6": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 65, "url": "https://github.com/jorgevr/processing_func/pull/65" },
+    "note": "Spec 003 T063-T069, T097, T098: contract-valid dataset-validated CloudEvent (R3.9); queue setting renamed to SERVICEBUS_VALIDATED_QUEUE_NAME in processing-func. Merged in processing-func PR #65 (squash ef958a7)."
   }
 }
