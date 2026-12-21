@@ -174,5 +174,12 @@
     "branch": null,
     "pr": { "number": 36, "url": "https://github.com/jorgevr/anomalIA-app/pull/36" },
     "note": "SERVICEBUS_VALIDATED_QUEUE_NAME and the spec 003 settings in .env.example and docker-compose.yml. Merged in root PR #36. Follow-up: scripts/verify-queue-topology.py still hardcodes the old name (ROOT-TOPO-1)."
+  },
+  "ROOT-TOPO-1": {
+    "repo": "root",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 38, "url": "https://github.com/jorgevr/anomalIA-app/pull/38" },
+    "note": "scripts/verify-queue-topology.py reads SERVICEBUS_VALIDATED_QUEUE_NAME again (the validated queue is checked against the emulator config). Merged in root PR #38."
   }
 }
