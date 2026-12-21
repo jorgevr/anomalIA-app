@@ -29,6 +29,7 @@
     "src/DatasetProcessingFunction.Infrastructure/Storage/QuarantineWriter.cs",
     "src/DatasetProcessingFunction.Infrastructure/Storage/SilverWriter.cs",
     "src/DatasetProcessingFunction/Functions/ProcessDatasetFunction.cs",
+    "src/DatasetProcessingFunction/Program.cs",
     "src/DatasetProcessingFunction/local.settings.json.template",
     "tests/**"
   ],
