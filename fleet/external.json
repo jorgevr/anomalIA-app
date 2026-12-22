@@ -181,5 +181,12 @@
     "branch": null,
     "pr": { "number": 38, "url": "https://github.com/jorgevr/anomalIA-app/pull/38" },
     "note": "scripts/verify-queue-topology.py reads SERVICEBUS_VALIDATED_QUEUE_NAME again (the validated queue is checked against the emulator config). Merged in root PR #38."
+  },
+  "P003-US7A": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 66, "url": "https://github.com/jorgevr/processing_func/pull/66" },
+    "note": "Spec 003 T070-T077, T096, T102, T103: idempotent consume, hash no-op, source claim (R3.10). Merged in processing-func PR #66 (squash 6e61ce0)."
   }
 }
