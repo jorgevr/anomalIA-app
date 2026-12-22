@@ -15,6 +15,10 @@
     "src/DatasetProcessingFunction.Application/Interfaces/ISourceBusyRescheduler.cs",
     "src/DatasetProcessingFunction.Infrastructure/Messaging/ServiceBusSourceBusyRescheduler.cs",
     "src/DatasetProcessingFunction/Functions/ProcessDatasetFunction.cs",
+    "src/DatasetProcessingFunction/Program.cs",
+    "src/DatasetProcessingFunction.Application/Interfaces/IProcessingMetricsEmitter.cs",
+    "src/DatasetProcessingFunction.Domain/ValueObjects/ProcessingMetrics.cs",
+    "src/DatasetProcessingFunction.Infrastructure/Telemetry/ProcessingMetricsEmitter.cs",
     "tests/**"
   ],
   "acceptance": [
