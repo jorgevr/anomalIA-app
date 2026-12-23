@@ -31,6 +31,8 @@ how related it looks:
 - `scripts/verify-queue-topology.py`
 - `specs/003-silver-quarantine-quality/handoff.md`
 - `specs/003-silver-quarantine-quality/tasks.md`
+- `src/DatasetProcessingFunction.Application/Commands/ProcessDatasetCommandHandler.cs`
+- `AGENTS.md`
 - `src/DatasetProcessingFunction.Application/Interfaces/IProcessingMetricsEmitter.cs`
 - `src/DatasetProcessingFunction.Domain/ValueObjects/ProcessingMetrics.cs`
 - `src/DatasetProcessingFunction.Infrastructure/Telemetry/ProcessingMetricsEmitter.cs`
