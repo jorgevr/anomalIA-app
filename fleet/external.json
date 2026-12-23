@@ -195,5 +195,12 @@
     "branch": null,
     "pr": { "number": 67, "url": "https://github.com/jorgevr/processing_func/pull/67" },
     "note": "Spec 003 T099-T101, T104: SourceBusy rescheduling and SourceBusyExhausted dead-lettering (R3.10). Merged in processing-func PR #67 (squash 67ab37e)."
+  },
+  "P003-POLISH": {
+    "repo": "processing-func",
+    "state": "merged",
+    "branch": null,
+    "pr": { "number": 68, "url": "https://github.com/jorgevr/processing_func/pull/68" },
+    "note": "Spec 003 T078-T084: processing metrics, dataset.state.write span, hand-off note, AGENTS.md. Merged in processing-func PR #68 (squash 7a204a5). T093 (manual emulator verification) is the owner's."
   }
 }
